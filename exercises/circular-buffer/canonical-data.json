@@ -450,6 +450,65 @@
         ]
       },
       "expected": {}
+    },
+    {
+      "uuid": "852dd979-5024-4383-94ef-e5b9141b806e",
+      "description": "wrap around to beginning after some reads",
+      "property": "run",
+      "input": {
+        "capacity": 3,
+        "operations": [
+          {
+            "operation": "write",
+            "item": 1,
+            "should_succeed": true
+          },
+          {
+            "operation": "write",
+            "item": 2,
+            "should_succeed": true
+          },
+          {
+            "operation": "write",
+            "item": 3,
+          },
+          {
+            "operation": "read",
+            "should_succeed": true,
+            "expected": 1
+          },
+            "operation": "read",
+            "should_succeed": true,
+            "expected": 2
+          },
+          {
+            "operation": "write",
+            "item": 4,
+            "should_succeed": true
+          },
+          {
+            "operation": "write",
+            "item": 5,
+            "should_succeed": true
+          },
+          {
+            "operation": "read",
+            "should_succeed": true,
+            "expected": 3
+          },
+          {
+            "operation": "read",
+            "should_succeed": true,
+            "expected": 4
+          },
+          {
+            "operation": "read",
+            "should_succeed": true,
+            "expected": 5
+          }
+        ]
+      },
+      "expected": {}
     }
   ]
 }
